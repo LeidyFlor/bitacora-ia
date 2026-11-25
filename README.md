@@ -82,5 +82,3 @@ Este repositorio **no contiene código, datos ni documentos internos de la empre
 **Leidy Marcela Flor López**
 Aprendiz SENA, Análisis y Desarrollo de Software
 
-- LinkedIn: _(agregar enlace)_
-- Correo: _(agregar correo)_
