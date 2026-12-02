@@ -40,11 +40,9 @@ El objetivo es demostrar que puedo:
 | Automatización y publicación | GitHub Actions y GitHub Pages |
 | Apoyo con IA | Claude (plan gratuito), con verificación en fuentes oficiales |
 
-## El negocio en pocas palabras
+## Glosario
 
-El gestor comercial administra el ciclo completo del servicio de acueducto y aseo:
-
-| Módulo | Qué hace |
+| Término | Deefinicion/Qué hace |
 |---|---|
 | **Lecturas** | Registra lo que marca el medidor en cada ciclo. El consumo es la lectura actual menos la anterior. |
 | **Facturación** | Liquida el cargo fijo y el cargo por consumo de cada suscriptor y genera la factura. |
@@ -52,6 +50,47 @@ El gestor comercial administra el ciclo completo del servicio de acueducto y ase
 | **PQR** | Gestiona peticiones, quejas y recursos, con control de plazos legales (15 días hábiles para responder). |
 | **ANC** | Mide el agua producida que no se factura. La regulación actual usa el IPUF como indicador de pérdidas. |
 | **Reportes tipo SUI** | Prepara información con la estructura que se reporta a la Superintendencia de Servicios Públicos Domiciliarios. |
+| **Repositorio** | Elemento base de GitHub. Permite tener un respaldo en la nube de un proyecto (incluida documentación), permite ver todo el historial del proyecto ha tenido.  |
+| **Commit** | Es un guardado del trabajo realizado, cuando se crea se le asigna un id único (hash) y guarda quién lo hizo con fecha y hora. Usualmente contiene un mensaje con los cambios realizados. |
+| **Rama** | Es una línea de desarrollo independiente, permite trabajar en una funcionalidad o módulo específico sin afectar la rama principal. |
+| **Merge** | Es integrar los cambios de una rama en otra (la rama actual). Git busca el ancestro común de ambas ramas y combina lo que cambió desde que se separaron; si no hay conflictos lo hace de forma automática, y si los hay pide intervención manual. |
+| **Pull Request(PR)** | Es una propuesta para fusionar los cambios de una rama (rama de comparación o head) en otra (rama base). Muestra las diferencias (diff) entre ambas y permite que el equipo revise, comente y agregue commits antes de int.|
+| **Conventional Commits** | Escribir mensajes de commit con estructura fija: <tipo>[ámbito opcional]: <descripción>, más cuerpo y pie opcionales. Entre los tipos más usados están: feat, fix, BREAKING CHANGE/! docs, refactor, test, chore, ci.|
+| **.gitignore** | 	Archivo de texto donde cada línea es un patrón de archivos o carpetas que Git debe ignorar intencionalmente (no rastrear), por ejemplo node_modules/, bin/, *.log o .env. Para dejar de rastear un archivo se debe de usar git rm --cached <archivo>.|
+
++++++++++++++++++++++++++++++++++++++++++++++++PARA ELIMINAR DESPUÉS+++++++++++++
+
+## Flujo de trabajo: commit → dev → pull request → main
+ 
+```mermaid
+flowchart TD
+    A["Hago cambios en el código"] --> B{"¿.env, contraseñas o datos reales<br/>están en .gitignore?"}
+    B -- No --> B1["Agregarlos al .gitignore<br/>y sacarlos del stage"] --> B
+    B -- Sí --> C["git add<br/>(preparar cambios)"]
+    C --> D["git commit con mensaje claro<br/>Conventional Commits<br/>ej: feat(pqrs): agregar filtro por estado"]
+    D --> E["git push origin dev<br/>(subir a la rama dev)"]
+    E --> F["Abrir Pull Request<br/>dev → main en GitHub"]
+    F --> G["Code review<br/>por los colaboradores"]
+    G --> H{"Decisión del revisor"}
+    H -- "Comment" --> I["Comentarios o dudas<br/>sin aprobar"]
+    H -- "Request changes" --> J["Se piden correcciones"]
+    I --> K["Respondo y corrijo<br/>en la rama dev"]
+    J --> K
+    K --> D
+    H -- "Approve" --> L["Merge del Pull Request<br/>en la rama main"]
+    L --> M["main actualizada con<br/>trabajo revisado y aprobado"]
+    M --> N["git pull en local<br/>para sincronizar dev con main"]
+    N --> A
+ 
+    classDef rama fill:#e3f2fd,stroke:#1565c0,color:#0d47a1;
+    classDef revision fill:#fff3e0,stroke:#ef6c00,color:#e65100;
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,color:#1b5e20;
+    classDef alerta fill:#ffebee,stroke:#c62828,color:#b71c1c;
+    class C,D,E rama;
+    class F,G,H,I,J,K revision;
+    class L,M,N ok;
+    class B,B1 alerta;
+```
 
 Marco normativo principal: Ley 142 de 1994, regulación de la CRA y lineamientos de la Superservicios.
 
