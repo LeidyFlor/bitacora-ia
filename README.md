@@ -58,7 +58,7 @@ El objetivo es demostrar que puedo:
 | **Conventional Commits** | Escribir mensajes de commit con estructura fija: <tipo>[ámbito opcional]: <descripción>, más cuerpo y pie opcionales. Entre los tipos más usados están: feat, fix, BREAKING CHANGE/! docs, refactor, test, chore, ci.|
 | **.gitignore** | 	Archivo de texto donde cada línea es un patrón de archivos o carpetas que Git debe ignorar intencionalmente (no rastrear), por ejemplo node_modules/, bin/, *.log o .env. Para dejar de rastear un archivo se debe de usar git rm --cached <archivo>.|
 
--Conflcito del PR
+-----------------------
 
 ## Flujo de trabajo: commit → dev → pull request → main
  
