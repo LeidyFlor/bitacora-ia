@@ -42,7 +42,7 @@ El objetivo es demostrar que puedo:
 
 ## Glosario
 
-| Término | Deefinicion/Qué hace |
+| Término | Definición/Qué hace |
 |---|---|
 | **Lecturas** | Registra lo que marca el medidor en cada ciclo. El consumo es la lectura actual menos la anterior. |
 | **Facturación** | Liquida el cargo fijo y el cargo por consumo de cada suscriptor y genera la factura. |
@@ -54,11 +54,11 @@ El objetivo es demostrar que puedo:
 | **Commit** | Es un guardado del trabajo realizado, cuando se crea se le asigna un id único (hash) y guarda quién lo hizo con fecha y hora. Usualmente contiene un mensaje con los cambios realizados. |
 | **Rama** | Es una línea de desarrollo independiente, permite trabajar en una funcionalidad o módulo específico sin afectar la rama principal. |
 | **Merge** | Es integrar los cambios de una rama en otra (la rama actual). Git busca el ancestro común de ambas ramas y combina lo que cambió desde que se separaron; si no hay conflictos lo hace de forma automática, y si los hay pide intervención manual. |
-| **Pull Request(PR)** | Es una propuesta para fusionar los cambios de una rama (rama de comparación o head) en otra (rama base). Muestra las diferencias (diff) entre ambas y permite que el equipo revise, comente y agregue commits antes de int.|
+| **Pull Request(PR)** | Es una propuesta para fusionar los cambios de una rama (rama de comparación o head) en otra (rama base). Muestra las diferencias (diff) entre ambas y permite que el equipo revise, comente y agregue commits antes de integrarlos a la rama objetivo.|
 | **Conventional Commits** | Escribir mensajes de commit con estructura fija: <tipo>[ámbito opcional]: <descripción>, más cuerpo y pie opcionales. Entre los tipos más usados están: feat, fix, BREAKING CHANGE/! docs, refactor, test, chore, ci.|
 | **.gitignore** | 	Archivo de texto donde cada línea es un patrón de archivos o carpetas que Git debe ignorar intencionalmente (no rastrear), por ejemplo node_modules/, bin/, *.log o .env. Para dejar de rastear un archivo se debe de usar git rm --cached <archivo>.|
 
--Conflcito del PR
+-----------------------
 
 ## Flujo de trabajo: commit → dev → pull request → main
  
@@ -110,7 +110,7 @@ Marco normativo principal: Ley 142 de 1994, regulación de la CRA y lineamientos
 - [ ] **Mes 3:** S9 · S10 · S11 · S12 (entrega formal)
 - [ ] **Mes 4:** S13 · S14 · S15 · S16 (entrega formal y Demo Day)
 
-Semana actual: **S1**, con el informe *La IA y el negocio de los servicios públicos*.
+Semana actual: **S3**.
 
 ## Confidencialidad
 
