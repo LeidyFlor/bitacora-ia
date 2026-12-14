@@ -102,7 +102,7 @@ static void Procesar(string[] campos, Dictionary<string, int> columnas)
 
     int anterior = LeerEntero(textoAnterior, $"{suscriptor}, lectura anterior");
     int actual = LeerEntero(textoActual, $"{suscriptor}, última lectura");
-    //decide cantidad de dígitos NO ME QUEDA CLARO
+    //decide cantidad de dígitos
     int digitos;
     if (columnas.ContainsKey("digitos"))
         digitos = LeerEntero(Dato("digitos"), $"{suscriptor}, dígitos");
@@ -146,7 +146,8 @@ static void Procesar(string[] campos, Dictionary<string, int> columnas)
 
     if (esMensual || esBimestral)
     {
-        // mes_6 es el más reciente. En bimestral, 6 meses son mes_4, mes_5 y mes_6
+        // mes_1_m3 a mes_6_m3 son periodos de facturación, no meses sueltos; mes_6 es el más reciente.
+        // En mensual se usan las 6 facturaciones. En bimestral, 3 facturaciones (mes_4, mes_5 y mes_6) cubren 6 meses
         int primero = esMensual ? 1 : 4;
         var historial = new List<string>();
 
@@ -176,6 +177,11 @@ static int LeerEntero(string texto, string nombre)
 static int DiasDelPeriodo(string periodo, string suscriptor)
 {
     string[] fechas = periodo.Split(" al ");
+
+    // .Trim() agregado tras la revisión de Gemini: con espacios de más, como "2026-10-01  al  2026-11-30",
+    // las fechas quedaban con espacios y el periodo se rechazaba
+    for (int i = 0; i < fechas.Length; i++)
+        fechas[i] = fechas[i].Trim();
 
     if (fechas.Length != 2
         || !DateTime.TryParseExact(fechas[0], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out DateTime inicio)

@@ -14,8 +14,9 @@ Aprendiz SENA, Análisis y Desarrollo de Software
 3. [Verificar](#3-verificar)
 4. [Reglas de lectura](#4-reglas-de-lectura)
 5. [Primeros pasos en C#](#5-primeros-pasos-en-c)
-6. [Pendientes](#6-pendientes)
-7. [Referencias](#referencias)
+6. [Errores corregidos en ConsumoAgua](#6-errores-corregidos-en-consumoagua)
+7. [Fuera del alcance](#7-fuera-del-alcance)
+8. [Referencias](#referencias)
 
 ---
 
@@ -67,6 +68,16 @@ Una **prueba unitaria** es un código que comprueba automáticamente que un mét
 
 - Confirmar en la documentación o norma oficial.
 - Revisar el código como el de un compañero: leerlo línea por línea y probarlo [2].
+
+### Nota: comprobación de un error de la IA
+
+Al revisar `Program.cs` con la IA Gemini (prompt 3 de `prompts.md`), afirmó que el `return` dentro de `RevisarPromedio` impedía que `Procesar` imprimiera el resultado de la fila. **Era falso:** `return` solo sale del método en el que está, y `Procesar` continúa hasta imprimir. Se comprobó ejecutando el programa con su propio ejemplo (consumo cero e historial incompleto), y la fila se imprimió con ambas alertas:
+
+```text
+P2_cero_e_historial_vacio: consumo 0 m³ | REVISAR: consumo cero; historial incompleto
+```
+
+Gemini también supuso que las columnas `mes_X_m3` eran meses sueltos, cuando son periodos de facturación, y por eso consideró incorrecto el historial bimestral.
 
 ## 4. Reglas de lectura
 
@@ -150,6 +161,8 @@ variación % = (consumo actual - promedio) / promedio * 100
 | 40 | 12 | -70 % | Sí |
 | 100 | 140 | +40 % | Sí |
 | 100 | 132 | +32 % | No |
+
+**Historial en la factura:** las columnas `mes_1_m3` a `mes_6_m3` son **periodos de facturación**, no meses sueltos; `mes_6_m3` es el más reciente. En facturación bimestral, las últimas 3 (`mes_4_m3` a `mes_6_m3`) cubren 6 meses.
 
 **Periodos cortos:** un periodo de un mes no se debe comparar directamente con un promedio de dos meses, porque parecería una caída. Propuesta (no es norma): comparar el consumo por día y confirmar con la empresa cómo lo hace.
 
@@ -239,14 +252,112 @@ Para ejecutarlo: `dotnet new console`, pegar el código en `Program.cs` y usar `
 - Medidores de 4 y de 5 dígitos.
 - Periodo de facturación más corto de lo normal.
 
-## 6. Pendientes
+## 6. Errores corregidos en ConsumoAgua
 
-El programa en C# que lee un CSV y calcula el consumo de cada suscriptor **todavía no se ha hecho**. Antes hay que definir:
+El programa está en `ConsumoAgua` y lee un CSV con las columnas de una factura (`cuenta_contrato`, `periodo_facturado`, `lectura_anterior`, `ultima_lectura` y `mes_1_m3` a `mes_6_m3`). Los casos de prueba están en `casos_lectura_csv`, con datos inventados.
 
-- Qué columnas trae el archivo: debe incluir los dígitos de cada medidor, y conviene tener el historial y los días del periodo.
-- Cómo se tratan las vueltas y los cambios de medidor.
+Estos son tres errores que se corrigieron con ayuda de la IA, cada uno con su prueba.
 
-Se usarán datos ficticios.
+### Error 1: una lectura negativa daba un consumo enorme
+
+**Síntoma:** con lectura anterior 100 y actual -5, el método de práctica de la sección 5 devolvía **99895 m³**.
+
+**Cómo se detectó:** la IA lo señaló al explicar los casos incorrectos de la sección 3 (Verificar).
+
+**Causa:** como -5 es menor que 100, el código creía que el medidor había dado la vuelta y aplicaba `limite - anterior + actual`. Nunca comprobaba que las lecturas fueran válidas.
+
+**Corrección:** validar las lecturas antes de calcular.
+
+Antes:
+
+```csharp
+if (actual >= anterior)
+    return actual - anterior;
+
+int tope = (int)Math.Pow(10, digitos);
+return tope - anterior + actual;
+```
+
+Después:
+
+```csharp
+int limite = (int)Math.Pow(10, digitos);
+if (anterior < 0 || actual < 0 || anterior >= limite || actual >= limite)
+    throw new FormatException($"{suscriptor}: lectura fuera de rango");
+```
+
+**Verificación:** con lectura anterior `0100` y actual `-005`:
+
+```text
+Fila 2: ERROR, E1: lectura fuera de rango
+```
+
+### Error 2: toda lectura menor se trataba como vuelta del medidor
+
+**Síntoma:** con lectura anterior 00100 y actual 00099, el cálculo daba **99999 m³**.
+
+**Cómo se detectó:** la IA lo marcó como limitación del ejemplo de la sección 5, porque una lectura menor también puede ser un error de digitación o un cambio de medidor (sección 4.2).
+
+**Causa:** el código solo preguntaba si la lectura actual era menor, sin revisar si los valores eran razonables para una vuelta.
+
+**Corrección:** se agregó `PareceVuelta`. Solo se acepta la vuelta si la lectura anterior está en el último 10 % del medidor y la actual en el primer 10 %. Si no, el consumo no se calcula y se marca para revisión. Es un criterio propio, no una norma.
+
+```csharp
+static bool PareceVuelta(int anterior, int actual, int limite)
+{
+    return anterior >= limite * 9 / 10 && actual < limite / 10;
+}
+```
+
+**Verificación:** con lectura anterior `00100` y actual `00099`:
+
+```text
+E2: consumo SIN CALCULAR | REVISAR: lectura menor a la anterior
+```
+
+Y una vuelta real sigue funcionando (`caso_4_vuelta_medidor_5_digitos.csv`):
+
+```text
+11567890: consumo 19 m³ | REVISAR: lectura menor a la anterior (posible vuelta del medidor)
+```
+
+### Error 3 (caso de depuración documentado): un periodo con espacios de más se rechazaba
+
+**Síntoma:** con `periodo_facturado` igual a `2026-10-01  al  2026-11-30` (doble espacio), el programa respondía `periodo facturado no válido`.
+
+**Cómo se detectó:** en la revisión de `Program.cs` con la IA Gemini, usando el prompt 3 (Revisar código) de `prompts.md`.
+
+**Causa:** `Split(" al ")` deja las fechas con espacios, como `"2026-10-01 "`, y `DateTime.TryParseExact` no las reconoce.
+
+**Corrección:** quitar los espacios de cada fecha con `.Trim()`.
+
+```csharp
+for (int i = 0; i < fechas.Length; i++)
+    fechas[i] = fechas[i].Trim();
+```
+
+**Verificación:** con el mismo periodo de doble espacio:
+
+```text
+E3: consumo 15 m³ | normal
+```
+
+**Decisión sobre las observaciones de Gemini:** cada una se comprobó ejecutando el programa antes de aplicarla.
+
+- **Aplicada:** el `.Trim()` en las fechas.
+- **No aplicada:** cambiar `Split(',')` por un analizador de CSV, porque los archivos actuales no tienen campos con comas entre comillas.
+- **No aplicada:** agregar una columna `digitos`, porque ese dato no aparece en una factura real.
+- **Descartadas por falsas:** que el historial bimestral y el corte de 80 m³ estaban mal (las columnas `mes_X_m3` son periodos de facturación) y que el `return` impedía imprimir el resultado (ver la nota de la sección 3).
+
+Además, después de cada corrección se volvieron a ejecutar los casos de `casos_lectura_csv` y siguieron dando el resultado esperado.
+
+## 7. Fuera del alcance
+
+Estos casos se dejaron por fuera intencionalmente:
+
+- **Cambio de medidor (4.3):** el programa no lo calcula, porque la factura no trae la lectura final del medidor viejo ni la inicial del nuevo.
+- **Periodos cortos:** cuando el periodo no es mensual ni bimestral, el consumo se calcula pero no se compara con el promedio.
+- **Dígitos del medidor:** se deducen por el número de cifras de las lecturas. No se agregó una columna `digitos` porque ese dato no aparece en una factura real.
 
 ## Referencias
 

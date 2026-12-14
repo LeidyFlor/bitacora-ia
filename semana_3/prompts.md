@@ -15,22 +15,22 @@ No pegar contraseñas, datos reales de suscriptores ni información interna de l
 **Cuándo usarlo:** antes de usar código que no escribí yo, o que no entiendo del todo.
 
 ```text
-Soy aprendiz de programación. Mi nivel: [ej. primer contacto con C#; en Java llegué hasta clases].
+Soy aprendiz de programación. Mi nivel: primer contacto con C#; en Java llegué hasta clases, y python hasta métodos.
 
 Explícame este código línea por línea, en lenguaje sencillo:
 [pega aquí el código]
 
-- Si algo se parece a [lenguaje que conozco], compáralo.
+- Si algo se parece a Java o Python, compáralo.
 - No lo reescribas ni lo mejores; solo explícalo.
 - Al final, hazme 2 preguntas para comprobar que lo entendí.
-- Termina con "Supuestos y fuentes": qué asumiste y la documentación oficial de lo que explicas.
+- Termina con "Supuestos y fuentes": qué asumiste y la documentación oficial (con links) de lo que explicas.
 ```
 
 **Prueba real**
 
-- Uso esta semana:
-- ¿Me sirvió?:
-- ¿Qué le cambiaría?:
+- Uso esta semana (semana_3): Se pidió explicación del método RevisarPromedio
+- ¿Me sirvió?: Si,  se le pidió a la IA Gemini que explicara el método, reemplazando el [pega aquí el código], por todo el método de Revisar Promedio
+- ¿Qué le cambiaría?: Aunque la IA Gemini referenció sus explicaciones, no proporcinó los links para revisarlos directamente, entonces ahora agregé explicitamente que se coloquen los links. Y en caso de que se pidiera explicación de todo el código sería bueno tener como guía las lineas de código, pero al no pasar esto siempre, puede llevar a confusiones ya que por ejemplo en el código total revisar promedio está en la linea 198 y en el programa de explicación sería el 1, lo cual generaría confusión, entoences por ese motivo es mejor no agregarlo.
 
 ---
 
@@ -56,9 +56,10 @@ Ya intenté: [lo que probé]
 
 **Prueba real**
 
-- Uso esta semana:
-- ¿Me sirvió?:
-- ¿Qué le cambiaría?:
+- Uso esta semana (semana_3): Al ejecutar `ConsumoAgua` con el archivo `caso_3_consumo_mayor_70_porciento.csv` (ahora reenombrado a `caso_3_consumo_mayor_100_porciento.csv`), el programa marcó el consumo como +100 % sobre el promedio y se esperaba 70 %. Se llenó la plantilla con lo esperado, lo que pasó, el comando y el resultado.
+- ¿Me sirvió?: Sí. La IA explicó primero la causa y aclaró que no era un error del programa: el consumo pasó de un promedio de 14 m³ a 28 m³, que es el doble (+100 %). El nombre del caso dice "mayor a 70 %", y 100 % sí es mayor. También mostró el cálculo paso a paso y qué lectura usar para probar un caso cerca del límite (24 m³ ≈ 71,4 %).
+- Nota: aunque se usó este prompt, el caso no fue un error del código. El caso de depuración de código documentado está en `semana_3.md`, sección 6, Error 3.
+- ¿Qué le cambiaría?: Agregaría un campo "Cómo calculé lo esperado", porque la confusión estaba en lo que se esperaba y no en el código. Calcular a mano el resultado antes de preguntar habría mostrado que 28 m³ frente a 14 m³ es 100 %.
 
 ---
 
@@ -75,14 +76,19 @@ Revisa este programa. Hace lo siguiente: [qué hace y con qué reglas].
 - Lista los problemas de más a menos grave. Para cada uno: línea, qué falla, un ejemplo de entrada que lo provoca y cómo corregirlo.
 - Separa los errores de las simples mejoras de estilo.
 - Si algo está bien, no lo cambies.
-- Termina con "Supuestos y fuentes".
+- Termina con "Supuestos y fuentes": qué asumiste y la documentación oficial (con links) de lo que dices.
 ```
 
 **Prueba real**
 
-- Uso esta semana:
-- ¿Me sirvió?:
-- ¿Qué le cambiaría?:
+- Uso esta semana (semana_3): Se aplicó la plantilla completa con la IA Gemini, pegando todo `Program.cs` de `ConsumoAgua`.
+- ¿Me sirvió?: Sí, aunque no todo lo que dijo era correcto, por eso cada observación se comprobó ejecutando el programa:
+  - Fechas con espacios de más en `periodo_facturado`: correcto. Se aplicó `.Trim()`.
+  - `Split(',')` falla con comas dentro de comillas: correcto en general, pero los archivos actuales no tienen campos así.
+  - Deducir los dígitos del medidor por el largo de la lectura: se decidió no agregar la columna `digitos`, porque ese dato no aparece en una factura real.
+  - Historial bimestral y corte de 80 m³ incorrectos: falso. Gemini supuso que `mes_X_m3` eran meses sueltos, pero son periodos de facturación.
+  - El `return` en `RevisarPromedio` impide imprimir el resultado: falso. Se comprobó ejecutando el programa (ver la nota en `semana_3.md`).
+- ¿Qué le cambiaría?: Gemini citó documentación oficial de Microsoft Learn, pero sin links, así que se agregó explícitamente pedirlos. También describir mejor los datos en "[qué hace y con qué reglas]", por ejemplo que `mes_X_m3` son periodos de facturación, para que la IA no lo suponga. Los números de línea no coincidieron con el archivo, así que hay que verificarlos antes de cambiar algo.
 
 ---
 
@@ -105,9 +111,9 @@ Para cada uno: los datos, el resultado esperado calculado paso a paso y qué reg
 
 **Prueba real**
 
-- Uso esta semana:
-- ¿Me sirvió?:
-- ¿Qué le cambiaría?:
+- Uso esta semana (semana_3): Se generaron casos de prueba con la IA Gemini, en archivos CSV con las columnas de una factura y datos inventados, guardados en `casos_lectura_csv`: consumo normal, consumo cero, consumo mayor al promedio (+100 % y +71,4 %) y vuelta de un medidor de 5 dígitos. Se ejecutaron con `ConsumoAgua`.
+- ¿Me sirvió?: Sí. Los 5 casos dieron el resultado esperado.
+- ¿Qué le cambiaría?: Pedir que el nombre de cada caso diga el resultado exacto y no solo un límite, porque `caso_3_consumo_mayor_70_porciento.csv` dio +100 % y generó confusión. Se renombró a `caso_3_consumo_mayor_100_porciento.csv` y se creó otro caso con +71,4 %, cerca del límite. También pedir que, si se cambia una lectura, se actualicen las columnas que dependen de ella, como `consumo_m3`.
 
 ---
 
@@ -132,6 +138,6 @@ Para qué lo necesito: [contexto, ej. prácticas en una empresa de acueducto en 
 
 **Prueba real**
 
-- Uso esta semana:
-- ¿Me sirvió?:
-- ¿Qué le cambiaría?:
+- Uso esta semana (semana_3): Se pidió comprobar en páginas oficiales si la facturación del Acueducto de Bogotá es bimestral y si en 2026 hubo periodos más cortos, partiendo de una noticia de RCN Radio.
+- ¿Me sirvió?: Sí. Las fuentes oficiales confirmaron que es bimestral (58 a 62 días), aunque también hay ciclos mensuales, y que en febrero de 2026 algunos usuarios de Suba, Chapinero y Usaquén tuvieron un periodo menor. La noticia mencionaba también marzo, pero la nota oficial solo febrero.
+- ¿Qué le cambiaría?: Pedir explícitamente que compare la noticia con la fuente oficial y que indique la fecha de consulta, porque la información puede cambiar.
