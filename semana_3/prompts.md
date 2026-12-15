@@ -28,9 +28,9 @@ Explícame este código línea por línea, en lenguaje sencillo:
 
 **Prueba real**
 
-- Uso esta semana (semana_3): Se pidió explicación del método RevisarPromedio
-- ¿Me sirvió?: Si,  se le pidió a la IA Gemini que explicara el método, reemplazando el [pega aquí el código], por todo el método de Revisar Promedio
-- ¿Qué le cambiaría?: Aunque la IA Gemini referenció sus explicaciones, no proporcinó los links para revisarlos directamente, entonces ahora agregé explicitamente que se coloquen los links. Y en caso de que se pidiera explicación de todo el código sería bueno tener como guía las lineas de código, pero al no pasar esto siempre, puede llevar a confusiones ya que por ejemplo en el código total revisar promedio está en la linea 198 y en el programa de explicación sería el 1, lo cual generaría confusión, entoences por ese motivo es mejor no agregarlo.
+- Uso esta semana (semana_3): Se pidió la explicación del método `RevisarPromedio`.
+- ¿Me sirvió?: Sí. Se le pidió a la IA Gemini que explicara el método, reemplazando `[pega aquí el código]` por todo el método `RevisarPromedio`.
+- ¿Qué le cambiaría?: Aunque la IA Gemini citó fuentes en sus explicaciones, no proporcionó los links para revisarlas directamente, así que agregué explícitamente que se incluyan los links. En caso de pedir la explicación de todo el código, sería útil tener como guía los números de línea, pero no siempre coinciden y pueden confundir: por ejemplo, en el programa completo `RevisarPromedio` está en la línea 198, mientras que en la explicación aparecería en la línea 1. Por ese motivo es mejor no pedirlos.
 
 ---
 
@@ -56,7 +56,7 @@ Ya intenté: [lo que probé]
 
 **Prueba real**
 
-- Uso esta semana (semana_3): Al ejecutar `ConsumoAgua` con el archivo `caso_3_consumo_mayor_70_porciento.csv` (ahora reenombrado a `caso_3_consumo_mayor_100_porciento.csv`), el programa marcó el consumo como +100 % sobre el promedio y se esperaba 70 %. Se llenó la plantilla con lo esperado, lo que pasó, el comando y el resultado.
+- Uso esta semana (semana_3): Al ejecutar `ConsumoAgua` con el archivo `caso_3_consumo_mayor_70_porciento.csv` (ahora renombrado a `caso_3_consumo_mayor_100_porciento.csv`), el programa marcó el consumo como +100 % sobre el promedio y se esperaba 70 %. Se llenó la plantilla con lo esperado, lo que pasó, el comando y el resultado.
 - ¿Me sirvió?: Sí. La IA explicó primero la causa y aclaró que no era un error del programa: el consumo pasó de un promedio de 14 m³ a 28 m³, que es el doble (+100 %). El nombre del caso dice "mayor a 70 %", y 100 % sí es mayor. También mostró el cálculo paso a paso y qué lectura usar para probar un caso cerca del límite (24 m³ ≈ 71,4 %).
 - Nota: aunque se usó este prompt, el caso no fue un error del código. El caso de depuración de código documentado está en `semana_3.md`, sección 6, Error 3.
 - ¿Qué le cambiaría?: Agregaría un campo "Cómo calculé lo esperado", porque la confusión estaba en lo que se esperaba y no en el código. Calcular a mano el resultado antes de preguntar habría mostrado que 28 m³ frente a 14 m³ es 100 %.
