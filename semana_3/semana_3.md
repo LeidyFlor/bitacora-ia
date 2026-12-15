@@ -361,6 +361,7 @@ Además, después de cada corrección se volvieron a ejecutar los casos de `caso
 
 Estos casos se dejaron por fuera intencionalmente:
 
+- **Bajadas de consumo:** la norma considera desviación significativa tanto las subidas como las bajadas (sección 4.4), pero el programa solo marca las subidas como "consumo muy alto". De las bajadas, solo marca el consumo cero.
 - **Cambio de medidor (4.3):** el programa no lo calcula, porque la factura no trae la lectura final del medidor viejo ni la inicial del nuevo.
 - **Periodos cortos:** cuando el periodo no es mensual ni bimestral, el consumo se calcula pero no se compara con el promedio.
 - **Dígitos del medidor:** se deducen por el número de cifras de las lecturas. No se agregó una columna `digitos` porque ese dato no aparece en una factura real.
