@@ -14,7 +14,7 @@ Aprendiz SENA, Análisis y Desarrollo de Software
 3. [Verificar](#3-verificar)
 4. [Reglas de lectura](#4-reglas-de-lectura)
 5. [Primeros pasos en C#](#5-primeros-pasos-en-c)
-6. [Errores corregidos en ConsumoAgua](#6-errores-corregidos-en-consumoagua)
+6. [Errores corregidos en el método de práctica y en ConsumoAgua](#6-errores-corregidos-en-el-método-de-práctica-y-en-consumoagua)
 7. [Fuera del alcance](#7-fuera-del-alcance)
 8. [Referencias](#referencias)
 
@@ -252,11 +252,11 @@ Para ejecutarlo: `dotnet new console`, pegar el código en `Program.cs` y usar `
 - Medidores de 4 y de 5 dígitos.
 - Periodo de facturación más corto de lo normal.
 
-## 6. Errores corregidos en ConsumoAgua
+## 6. Errores corregidos en el método de práctica y en ConsumoAgua
 
 El programa está en `ConsumoAgua` y lee un CSV con las columnas de una factura (`cuenta_contrato`, `periodo_facturado`, `lectura_anterior`, `ultima_lectura` y `mes_1_m3` a `mes_6_m3`). Los casos de prueba están en `casos_lectura_csv`, con datos inventados.
 
-Estos son tres errores que se corrigieron con ayuda de la IA, cada uno con su prueba.
+Estos son tres errores que se corrigieron con ayuda de la IA, cada uno con su prueba. Los errores 1 y 2 se detectaron en el método de práctica de la sección 5 y su corrección se incorporó a `ConsumoAgua`; el error 3 se detectó directamente en `ConsumoAgua`.
 
 Las filas `E1`, `E2` y `E3` de las verificaciones están en `casos_lectura_csv/caso_6_depuracion_errores.csv`, que solo tiene las columnas que usa el programa. Para repetirlas, desde la carpeta `ConsumoAgua`:
 
@@ -264,7 +264,7 @@ Las filas `E1`, `E2` y `E3` de las verificaciones están en `casos_lectura_csv/c
 dotnet run -- ..\casos_lectura_csv\caso_6_depuracion_errores.csv
 ```
 
-### Error 1: una lectura negativa daba un consumo enorme
+### Error 1 (método de práctica): una lectura negativa daba un consumo enorme
 
 **Síntoma:** con lectura anterior 100 y actual -5, el método de práctica de la sección 5 devolvía **99895 m³**.
 
@@ -298,7 +298,7 @@ if (anterior < 0 || actual < 0 || anterior >= limite || actual >= limite)
 Fila 2: ERROR, E1: lectura fuera de rango
 ```
 
-### Error 2: toda lectura menor se trataba como vuelta del medidor
+### Error 2 (método de práctica): toda lectura menor se trataba como vuelta del medidor
 
 **Síntoma:** con lectura anterior 00100 y actual 00099, el cálculo daba **99999 m³**.
 
@@ -327,7 +327,7 @@ Y una vuelta real sigue funcionando (`caso_4_vuelta_medidor_5_digitos.csv`):
 11567890: consumo 19 m³ | REVISAR: lectura menor a la anterior (posible vuelta del medidor)
 ```
 
-### Error 3 (caso de depuración documentado): un periodo con espacios de más se rechazaba
+### Error 3 (ConsumoAgua, caso de depuración documentado): un periodo con espacios de más se rechazaba
 
 **Síntoma:** con `periodo_facturado` igual a `2026-10-01  al  2026-11-30` (doble espacio), el programa respondía `periodo facturado no válido`.
 
