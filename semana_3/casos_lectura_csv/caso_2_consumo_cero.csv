@@ -1,0 +1,2 @@
+cuenta_contrato,factura_no,estrato,clase_uso,zona,ciclo,ruta,marca_medidor,numero_medidor,tipo_medidor,diametro,periodo_facturado,fecha_expedicion,fecha_pago_oportuno,fecha_limite_suspension,ultima_lectura,lectura_anterior,consumo_m3,facturado_con,mes_1_m3,mes_2_m3,mes_3_m3,mes_4_m3,mes_5_m3,mes_6_m3,promedio_6_meses_m3,total_a_pagar_cop
+10982341,982341002,2,Residencial,Sur,2,215,Itron,209341,Volumetrico,1/2 pulg,2026-10-01 al 2026-11-30,2026-12-02,2026-12-18,2026-12-23,04820,04820,0,Lectura real,14,13,15,12,11,8,12.17,24800
