@@ -113,7 +113,7 @@ Para cada uno: los datos, el resultado esperado calculado paso a paso y qué reg
 
 - Uso esta semana (semana_3): Se generaron casos de prueba con la IA Gemini, en archivos CSV con las columnas de una factura y datos inventados, guardados en `casos_lectura_csv`: consumo normal, consumo cero, consumo mayor al promedio (+100 % y +71,4 %) y vuelta de un medidor de 5 dígitos. Se ejecutaron con `ConsumoAgua`.
 - ¿Me sirvió?: Sí. Los 5 casos dieron el resultado esperado.
-- ¿Qué le cambiaría?: Pedir que el nombre de cada caso diga el resultado exacto y no solo un límite, porque `caso_3_consumo_mayor_70_porciento.csv` dio +100 % y generó confusión. Se renombró a `caso_3_consumo_mayor_100_porciento.csv` y se creó otro caso con +71,4 %, cerca del límite. También pedir que, si se cambia una lectura, se actualicen las columnas que dependen de ella, como `consumo_m3`.
+- ¿Qué le cambiaría?: Pedir que el nombre de cada caso diga el resultado exacto y no solo un límite, porque `caso_3_consumo_mayor_70_porciento.csv` dio +100 % y generó confusión. Se renombró a `caso_3_consumo_mayor_100_porciento.csv` y se creó otro caso con +71,4 %, cerca del límite, que ahora es `caso_5_consumo_mayor_71_porciento.csv`. También pedir que, si se cambia una lectura, se actualicen las columnas que dependen de ella, como `consumo_m3`.
 
 ---
 
