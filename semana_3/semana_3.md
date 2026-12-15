@@ -71,7 +71,7 @@ Una **prueba unitaria** es un código que comprueba automáticamente que un mét
 
 ### Nota: comprobación de un error de la IA
 
-Al revisar `Program.cs` con la IA Gemini (prompt 3 de `prompts.md`), afirmó que el `return` dentro de `RevisarPromedio` impedía que `Procesar` imprimiera el resultado de la fila. **Era falso:** `return` solo sale del método en el que está, y `Procesar` continúa hasta imprimir. Se comprobó ejecutando el programa con su propio ejemplo (consumo cero e historial incompleto), y la fila se imprimió con ambas alertas:
+Al revisar `Program.cs` con la IA Gemini (prompt 3 de `prompts.md`), afirmó que el `return` dentro de `RevisarPromedio` impedía que `Procesar` imprimiera el resultado de la fila. **Era falso:** `return` solo sale del método en el que está, y `Procesar` continúa hasta imprimir. Se comprobó ejecutando el programa con su propio ejemplo (consumo cero e historial incompleto), que está en la fila `P2_cero_e_historial_vacio` de `casos_lectura_csv/caso_6_depuracion_errores.csv`, y la fila se imprimió con ambas alertas:
 
 ```text
 P2_cero_e_historial_vacio: consumo 0 m³ | REVISAR: consumo cero; historial incompleto
@@ -258,6 +258,12 @@ El programa está en `ConsumoAgua` y lee un CSV con las columnas de una factura 
 
 Estos son tres errores que se corrigieron con ayuda de la IA, cada uno con su prueba.
 
+Las filas `E1`, `E2` y `E3` de las verificaciones están en `casos_lectura_csv/caso_6_depuracion_errores.csv`, que solo tiene las columnas que usa el programa. Para repetirlas, desde la carpeta `ConsumoAgua`:
+
+```powershell
+dotnet run -- ..\casos_lectura_csv\caso_6_depuracion_errores.csv
+```
+
 ### Error 1: una lectura negativa daba un consumo enorme
 
 **Síntoma:** con lectura anterior 100 y actual -5, el método de práctica de la sección 5 devolvía **99895 m³**.
@@ -286,7 +292,7 @@ if (anterior < 0 || actual < 0 || anterior >= limite || actual >= limite)
     throw new FormatException($"{suscriptor}: lectura fuera de rango");
 ```
 
-**Verificación:** con lectura anterior `0100` y actual `-005`:
+**Verificación:** fila `E1`, con lectura anterior `0100` y actual `-005`:
 
 ```text
 Fila 2: ERROR, E1: lectura fuera de rango
@@ -309,7 +315,7 @@ static bool PareceVuelta(int anterior, int actual, int limite)
 }
 ```
 
-**Verificación:** con lectura anterior `00100` y actual `00099`:
+**Verificación:** fila `E2`, con lectura anterior `00100` y actual `00099`:
 
 ```text
 E2: consumo SIN CALCULAR | REVISAR: lectura menor a la anterior
@@ -336,7 +342,7 @@ for (int i = 0; i < fechas.Length; i++)
     fechas[i] = fechas[i].Trim();
 ```
 
-**Verificación:** con el mismo periodo de doble espacio:
+**Verificación:** fila `E3`, con el mismo periodo de doble espacio:
 
 ```text
 E3: consumo 15 m³ | normal

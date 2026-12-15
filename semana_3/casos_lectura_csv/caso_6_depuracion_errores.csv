@@ -1,0 +1,5 @@
+cuenta_contrato,periodo_facturado,lectura_anterior,ultima_lectura,mes_1_m3,mes_2_m3,mes_3_m3,mes_4_m3,mes_5_m3,mes_6_m3
+E1,2026-10-01 al 2026-11-30,0100,-005,20,20,20,20,20,20
+E2,2026-10-01 al 2026-11-30,00100,00099,20,20,20,20,20,20
+E3,2026-10-01  al  2026-11-30,00120,00135,10,10,10,10,10,10
+P2_cero_e_historial_vacio,2026-11-01 al 2026-11-30,00100,00100,,12,12,12,12,12
