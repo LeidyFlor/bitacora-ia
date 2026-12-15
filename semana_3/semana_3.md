@@ -133,9 +133,9 @@ Ejemplo: (4592 - 4580) + (7 - 0) = **19 m³**.
 
 #### Periodicidad
 
-La facturación es **bimestral** (periodos de 58 a 62 días) en la mayoría de los casos; también existe la mensual (28 a 32 días) [14].
+La facturación es **bimestral** (periodos de 58 a 62 días) en la mayoría de los casos; también existe la mensual (28 a 32 días) [13].
 
-En febrero de 2026, algunos usuarios de Suba, Chapinero y Usaquén recibieron una factura de un periodo menor a dos meses, por un ajuste temporal de los ciclos [15]. Una noticia de RCN menciona también marzo [16]; la nota oficial consultada solo menciona febrero.
+En febrero de 2026, algunos usuarios de Suba, Chapinero y Usaquén recibieron una factura de un periodo menor a dos meses, por un ajuste temporal de los ciclos [14]. Una noticia de RCN menciona también marzo [15]; la nota oficial consultada solo menciona febrero.
 
 #### Cálculo
 
@@ -147,7 +147,7 @@ En febrero de 2026, algunos usuarios de Suba, Chapinero y Usaquén recibieron un
 variación % = (consumo actual - promedio) / promedio * 100
 ```
 
-**Paso 3.** Comparar la variación, sea subida o bajada [8]. El criterio de 40 m³ es **mensual** [9][17], así que en facturación bimestral equivale a 80 m³ por periodo:
+**Paso 3.** Comparar la variación, sea subida o bajada [8]. El criterio de 40 m³ es **mensual** [9][16], así que en facturación bimestral equivale a 80 m³ por periodo:
 
 | Promedio bimestral | Es significativa si la variación es mayor que |
 |---|---|
@@ -380,8 +380,7 @@ Estos casos se dejaron por fuera intencionalmente:
 10. Microsoft Learn. [Roadmap for Java developers learning C#](https://learn.microsoft.com/en-ca/dotnet/csharp/tour-of-csharp/tips-for-java-developers).
 11. Programador X. [Aprende C# en 15 minutos](https://www.youtube.com/watch?v=axHut2e84fc).
 12. Sinergia. [Curso de C# desde cero](https://www.youtube.com/watch?v=8IKEiKU-1-c).
-13. IBM Docs. [Billing register accounts](https://www.ibm.com/docs/en/SSFJN8P/topics/billing_register_accounts.html) (consulta sobre reinicio del medidor).
-14. Acueducto de Bogotá. [Conozca la factura](https://www.acueducto.com.co/wps/portal/EAB2/Home/mi-cuenta/facturacion/conozca_la_factura).
-15. Alcaldía de Bogotá. [Facturas del Acueducto en febrero de 2026](https://bogota.gov.co/mi-ciudad/habitat/valor-facturas-acueducto-de-bogota-en-febrero-de-2026-puede-ser-menor).
-16. RCN Radio. [Cambios en el recibo del agua](https://newsroom.rcnradio.com/actualidad/acueducto-anuncia-cambios-en-el-recibo-del-agua-para-miles-de-hogares-en-bogota).
-17. Acueducto de Bogotá. [Contrato de condiciones uniformes](https://www.acueducto.com.co/wps/html/resources/empresa/contratodecondicionesuniformes.pdf).
+13. Acueducto de Bogotá. [Conozca la factura](https://www.acueducto.com.co/wps/portal/EAB2/Home/mi-cuenta/facturacion/conozca_la_factura).
+14. Alcaldía de Bogotá. [Facturas del Acueducto en febrero de 2026](https://bogota.gov.co/mi-ciudad/habitat/valor-facturas-acueducto-de-bogota-en-febrero-de-2026-puede-ser-menor).
+15. RCN Radio. [Cambios en el recibo del agua](https://newsroom.rcnradio.com/actualidad/acueducto-anuncia-cambios-en-el-recibo-del-agua-para-miles-de-hogares-en-bogota).
+16. Acueducto de Bogotá. [Contrato de condiciones uniformes](https://www.acueducto.com.co/wps/html/resources/empresa/contratodecondicionesuniformes.pdf).
