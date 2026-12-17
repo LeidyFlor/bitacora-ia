@@ -33,14 +33,14 @@ El primer mes tuvo cuatro frentes: usar la IA con criterio, trabajar con Git y G
 - una librería pública de días hábiles y festivos de Colombia con 37 pruebas,
 - una guía de 1 página para el trámite de una PQR.
 
-El hilo que une las cuatro semanas es la **verificación**. En cada semana una IA dio al menos una respuesta incorrecta o imprecisa, y cada error se detectó comparando con la norma oficial o ejecutando el código (sección 5).
+El hilo que une las cuatro semanas es la **verificación**. En las semanas en que se usó IA para investigar o revisar código (1, 3 y 4), alguna dio al menos una respuesta incorrecta o imprecisa, y cada error se detectó comparando con la norma oficial o ejecutando el código (sección 5).
 
 ## 2. Objetivos del mes y cumplimiento
 
 | Objetivo (README de la ruta) | Cumplimiento | Evidencia |
 |---|---|---|
 | Usar la IA con criterio: instrucciones claras, verificar en fuentes oficiales, detectar errores | Cumplido | Prompts con versión original y mejorada (S1), `prompts.md` con 5 plantillas probadas (S3), 7 errores de IA detectados en el mes (sección 5) |
-| Trabajar con Git de forma profesional: ramas, commits, pull requests | Cumplido | Conflicto de merge resuelto (S2), una rama por semana, Conventional Commits y un commit por cambio (S3 y S4), repositorio público aparte (S4) |
+| Trabajar con Git de forma profesional: ramas, commits, pull requests | Cumplido | Conflicto de merge resuelto (S2), una rama por semana, Conventional Commits y un commit por cambio (S3 y S4), repositorio público aparte con licencia MIT, README y CHANGELOG (S4) |
 | Entender el negocio: lecturas, facturación, tarifas | Cumplido | Factura, estratos, subsidios e IPUF (S1); reglas de lectura, vuelta del medidor y desviación significativa (S3); programa `ConsumoAgua` |
 | Conocer la regulación de las PQR | Cumplido | Trámite PQR (S1); arts. 152 a 159 de la Ley 142 verificados, silencio positivo y días hábiles (S4); guía de 1 página |
 | C# desde cero (empieza en S3) | Iniciado | `ConsumoAgua` (S3); librería con clases, `record`, `DateOnly` y pruebas xUnit (S4) |
@@ -52,7 +52,7 @@ El hilo que une las cuatro semanas es la **verificación**. En cada semana una I
 | **1** | La IA y el negocio de los servicios públicos | Qué es un LLM y por qué alucina; anatomía de un buen prompt; vocabulario del servicio verificado frente a Copilot; factura, estratos, subsidios y trámite PQR; IPUF y consumo básico según la altitud | [Informe_Semana_1.md](../semana_1/Informe_Semana_1.md) |
 | **2** | Git y GitHub | Ramas, pull requests y resolución de un conflicto de merge provocado a propósito; glosario y flujo de trabajo en el README | [semana_2/README.md](../semana_2/README.md) |
 | **3** | Trabajar con IA, reglas de lectura y C# | Explicar, depurar y verificar código con IA; reglas de lectura del medidor (vuelta, desviación significativa, periodicidad bimestral); programa `ConsumoAgua`; 6 archivos CSV de casos de prueba; 5 plantillas de prompts | [semana_3.md](../semana_3/semana_3.md), [prompts.md](../semana_3/prompts.md), [ConsumoAgua](../semana_3/ConsumoAgua) |
-| **4** | PQR, días hábiles y festivos | Arts. 152 a 159 de la Ley 142 y silencio positivo; festivos (Ley 51 de 1983, Pascua, Ley 2578 de 2026); librería pública con pruebas; guía de PQR | [semana_4.md](semana_4.md), [guia_pqr.html](guia_pqr.html), [dias-habiles-colombia](https://github.com/LeidyFlor/dias-habiles-colombia) |
+| **4** | PQR, días hábiles y festivos | Arts. 152 a 159 de la Ley 142 y silencio positivo; festivos (Ley 51 de 1983, Pascua, Ley 2578 de 2026); licencias open source y documentación de un repositorio público; librería pública con pruebas; guía de PQR | [semana_4.md](semana_4.md), [guia_pqr.html](guia_pqr.html), [dias-habiles-colombia](https://github.com/LeidyFlor/dias-habiles-colombia) |
 
 ## 4. Productos del mes
 
