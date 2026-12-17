@@ -3,7 +3,7 @@
 **Leidy Marcela Flor López**<br>
 Aprendiz SENA, Análisis y Desarrollo de Software
 
-Este archivo tiene el contenido de la guía, su diagramación y el prompt para generar las imágenes con otra IA. El texto se verificó el 17 de diciembre de 2026 con la versión vigente de la Ley 142 de 1994 (ver [semana_4.md](semana_4.md), secciones 1 y 6).
+Este archivo tiene el contenido de la guía, su diagramación y el prompt para generar las imágenes con otra IA. El texto se verificó el 17 de diciembre de 2026 con la versión vigente de la Ley 142 de 1994 (ver [semana_4.md](semana_4.md), secciones 1 y 7).
 
 ---
 
