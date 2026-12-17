@@ -8,7 +8,7 @@ Aprendiz SENA, Análisis y Desarrollo de Software
 **Entregables de la semana:**
 
 - Librería pública: [dias-habiles-colombia](https://github.com/LeidyFlor/dias-habiles-colombia) (C#, .NET 10, licencia MIT, 37 pruebas con xUnit).
-- Guía de 1 página para el trámite de una PQR: [guia_pqr.md](guia_pqr.md).
+- Guía de 1 página para el trámite de una PQR: [guia_pqr.html](guia_pqr.html) (contenido y diagramación en [guia_pqr.md](guia_pqr.md)).
 
 ---
 
@@ -141,15 +141,24 @@ Por indicación de la verificadora, las pruebas se agruparon por comportamiento:
 
 Ejecución con `dotnet test`: 37 pruebas correctas.
 
-![37 pruebas correctas](evidencias/Prubeas_ok.png)
+![37 pruebas correctas](evidencias/Pruebas_ok.png)
 
 Para comprobar que las pruebas sí detectan errores, cambié a propósito la fecha esperada de la PQR de 22 a 23 de julio. La prueba falló mostrando lo esperado (23/07/2026) y lo obtenido (22/07/2026). Después restauré el valor correcto.
 
-![Prueba que falla a propósito](evidencias/Prubeas_fallos.png)
+![Prueba que falla a propósito](evidencias/Pruebas_fallos.png)
 
 ## 5. Guía de 1 página para una PQR
 
-El contenido, la diagramación y las instrucciones para generar las imágenes están en [guia_pqr.md](guia_pqr.md). Antes de diseñarla se verificó el texto vigente de los artículos 152 a 159, lo que llevó a dos correcciones (sección 6).
+La guía terminada está en [guia_pqr.html](guia_pqr.html), con las ilustraciones en la carpeta `imágenes_pqr`. Se abre en el navegador y se imprime o guarda como PDF en una hoja carta.
+
+El contenido, la diagramación y los prompts de las imágenes están en [guia_pqr.md](guia_pqr.md). Antes de diseñarla se verificó el texto vigente de los artículos 152 a 159, lo que llevó a dos correcciones (sección 6).
+
+| Parte | Herramienta |
+|---|---|
+| Texto, diagramación y prompts | Claude, con verificación en la ley vigente |
+| Página HTML | Gemini, a partir de `guia_pqr.md` |
+| Ilustraciones (8) | ChatGPT, con los prompts de la sección 3 de `guia_pqr.md` |
+| Revisión final | Yo: texto frente a la versión verificada, imágenes sin texto ni personajes conocidos, que quepa en una hoja |
 
 ## 6. Uso de la IA
 
@@ -159,6 +168,7 @@ El contenido, la diagramación y las instrucciones para generar las imágenes es
 |---|---|
 | **Claude** | Investigación con el prompt 5 de `semana_3/prompts.md` (Ley 142, festivos, licencias, xUnit); propuesta de diseño, código y pruebas de la librería; explicación del código paso a paso. |
 | **Yo** | Decidí el sábado no hábil por defecto, el comportamiento con 0 días y con días negativos, y entregar según lo acordado sin agregar constantes de plazos. Creé el repositorio, ejecuté las pruebas en mi equipo e hice la prueba de fallo a propósito. |
+| **Gemini y ChatGPT** | Gemini generó la página HTML de la guía y ChatGPT las ilustraciones (sección 5). |
 | **Verificadores** | Indicaron el repositorio aparte con licencia MIT y la agrupación de las pruebas por comportamiento, y confirmaron que cada `InlineData` cuenta como una prueba. |
 
 ### Errores de la IA encontrados al verificar
