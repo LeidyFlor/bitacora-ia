@@ -105,7 +105,7 @@ Marco normativo principal: Ley 142 de 1994, regulación de la CRA y lineamientos
 
 ## Avances
 
-- [X] **Mes 1:** S1 · S2 · S3 · S4 (entrega formal)
+- [X] **Mes 1:** S1 · S2 · S3 · S4 (entrega formal) · [Informe del mes](semana_4/informe_mes_1.md) · [Video resumen](https://youtube.com/shorts/0t0o0TgHKgY)
 - [ ] **Mes 2:** S5 · S6 · S7 · S8 (entrega formal)
 - [ ] **Mes 3:** S9 · S10 · S11 · S12 (entrega formal)
 - [ ] **Mes 4:** S13 · S14 · S15 · S16 (entrega formal y Demo Day)
