@@ -8,6 +8,12 @@ Servicio Nacional de Aprendizaje (SENA)
 
 **Periodo:** semanas 1 a 4, del 23 de noviembre al 18 de diciembre de 2026
 
+### Video resumen del mes
+
+<a href="https://youtube.com/shorts/0t0o0TgHKgY"><img src="portada_youtube_vertical.jpg" alt="Video resumen del mes 1: Verificar" width="240"></a>
+
+**[Ver en YouTube](https://youtube.com/shorts/0t0o0TgHKgY)**: video vertical de menos de 2 minutos, narrado con mi voz, con los personajes originales Clara Tinta y Gotita. Las imágenes de los personajes se generaron con IA y el video se armó con HyperFrames. El plan, el libreto y los prompts están en [prompt_video_mes_1.md](prompt_video_mes_1.md).
+
 ---
 
 ## Contenido
@@ -94,6 +100,7 @@ Guía para el usuario con la ruta del trámite en 5 pasos, los plazos clave, el 
 | Claude | 1 a 4 | Contexto del negocio, explicación de conceptos, investigación, diseño y código de los programas |
 | Gemini | 3 y 4 | Explicar y revisar `ConsumoAgua`, generar casos de prueba, armar la página HTML de la guía |
 | ChatGPT | 4 | Ilustraciones de la guía |
+| HyperFrames | 4 | Armar el video resumen a partir de mi voz, las ilustraciones y las capturas reales |
 
 ### Errores de la IA detectados
 
@@ -154,6 +161,7 @@ Según la ruta: modelar suscriptores, lecturas, facturas y PQR en PostgreSQL, y 
 - Semana 2: [semana_2/README.md](../semana_2/README.md)
 - Semana 3: [semana_3.md](../semana_3/semana_3.md) y [prompts.md](../semana_3/prompts.md)
 - Semana 4: [semana_4.md](semana_4.md), [guia_pqr.md](guia_pqr.md) y [guia_pqr.html](guia_pqr.html)
+- Video resumen del mes: [YouTube](https://youtube.com/shorts/0t0o0TgHKgY) y su plan en [prompt_video_mes_1.md](prompt_video_mes_1.md)
 - Librería: [github.com/LeidyFlor/dias-habiles-colombia](https://github.com/LeidyFlor/dias-habiles-colombia)
 
 Las referencias normativas y técnicas están en el informe de cada semana.

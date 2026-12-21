@@ -9,6 +9,7 @@ Aprendiz SENA, Análisis y Desarrollo de Software
 
 - Librería pública: [dias-habiles-colombia](https://github.com/LeidyFlor/dias-habiles-colombia) (C#, .NET 10, licencia MIT, 37 pruebas con xUnit).
 - Guía de 1 página para el trámite de una PQR: [guia_pqr.html](guia_pqr.html) (contenido y diagramación en [guia_pqr.md](guia_pqr.md)).
+- Video resumen del mes 1: [YouTube](https://youtube.com/shorts/0t0o0TgHKgY) (plan, libreto y prompts en [prompt_video_mes_1.md](prompt_video_mes_1.md)).
 
 ---
 
