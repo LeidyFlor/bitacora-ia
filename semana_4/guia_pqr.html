@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía de 1 página: Trámite de una PQR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-peach: #FDE5DA;
+      --green: #3FBF7F;
+      --pink: #E98FA5;
+      --yellow: #F6D23B;
+      --lavender: #A9B4F0;
+      --purple: #C58BD8;
+      --white: #FFFFFF;
+      --text: #3A3A3A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text);
+      background-color: #e5e5e5;
+      display: flex;
+      justify-content: center;
+      padding: 20px 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Hoja tamaño carta: 21.6 × 27.9 cm | Márgenes: 1.5 cm */
+    .page {
+      width: 21.6cm;
+      height: 27.9cm;
+      background-color: var(--bg-peach);
+      padding: 1.1cm 1.5cm;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    /* Retícula base de 12 columnas */
+    .grid-12 {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+
+    .col-12 { grid-column: span 12; }
+    .col-8 { grid-column: span 8; }
+    .col-6 { grid-column: span 6; }
+    .col-4 { grid-column: span 4; }
+
+    /* Marcadores para las imágenes 1 a 8 */
+    .img-placeholder {
+      /* background-color: var(--white);
+      border: 2px dashed var(--lavender); */
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      color: #6b6b6b;
+      font-size: 9pt;
+      line-height: 1.2;
+    }
+
+    .img-placeholder strong {
+      color: var(--text);
+      font-size: 10pt;
+      margin-bottom: 2px;
+    }
+
+    /* ZONA 1 · ENCABEZADO (≈15 %) */
+    .header {
+      align-items: center;
+    }
+
+    .header-text h1 {
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .header-text p {
+      font-size: 11pt;
+      font-weight: 600;
+      color: var(--text);
+      background-color: var(--white);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border-left: 5px solid var(--purple);
+    }
+
+    .img-1 {
+      height: 3.1cm;
+      width: 100%;
+    }
+
+    /* ZONA 2 · RUTA EN 5 PASOS (≈35 %) */
+    .route-section {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--lavender);
+    }
+
+    .section-title {
+      font-size: 12pt;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--green);
+      display: inline-block;
+    }
+
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+
+    /* Línea conectora entre los números 1 a 5 */
+    .steps-container::before {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 10%;
+      right: 10%;
+      height: 4px;
+      background-color: var(--lavender);
+      z-index: 0;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--green);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 13pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      border: 3px solid var(--white);
+      box-shadow: 0 0 0 2px var(--green);
+    }
+
+    .img-step {
+      width: 100%;
+      height: 2.3cm;
+      margin-bottom: 8px;
+      background-color: var(--bg-peach);
+    }
+
+    .step p {
+      font-size: 8.6pt;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .step p strong {
+      display: block;
+      font-size: 9pt;
+      margin-bottom: 2px;
+    }
+
+    /* ZONA 3 · DATOS CLAVE (≈12 %) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background-color: var(--white);
+      border-radius: 14px;
+      padding: 8px 8px;
+      text-align: center;
+      border-top: 6px solid var(--yellow);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kpi-value {
+      font-size: 20pt;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .kpi-value span {
+      display: block;
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .kpi-label {
+      font-size: 8.5pt;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    /* ZONA 4 Y ZONA 5 (6 + 6 col) */
+    .info-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 2px solid var(--lavender);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .two-col-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+      flex: 1;
+    }
+
+    .list-block {
+      margin-bottom: 8px;
+    }
+
+    .list-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge-title {
+      font-size: 9.5pt;
+      font-weight: 800;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-opera {
+      color: var(--text);
+      border-bottom: 3px solid var(--green);
+      display: inline-flex;
+      padding-bottom: 1px;
+    }
+
+    .badge-no-opera {
+      color: var(--text);
+      border-bottom: 3px solid var(--pink);
+      display: inline-flex;
+      padding-bottom: 1px;
+    }
+
+    .badge-purple {
+      color: var(--text);
+      border-bottom: 3px solid var(--purple);
+      display: inline-flex;
+      padding-bottom: 1px;
+    }
+
+    .info-card ul {
+      list-style: none;
+      font-size: 9pt;
+      line-height: 1.3;
+    }
+
+    .info-card ul li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 3px;
+    }
+
+    .info-card ul.check li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--green);
+    }
+
+    .info-card ul.cross li::before {
+      content: "✗";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    .info-card ul.bullet li::before {
+      content: "•";
+      position: absolute;
+      left: 3px;
+      font-weight: 800;
+      color: var(--purple);
+    }
+
+    .img-vertical {
+      width: 100%;
+      height: 100%;
+      min-height: 4.5cm;
+      background-color: var(--bg-peach);
+    }
+
+    /* ZONA 6 · PIE (≈8 %) */
+    .footer {
+      border-top: 2px solid var(--lavender);
+      padding-top: 6px;
+      font-size: 8.2pt;
+      line-height: 1.3;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .footer strong {
+      font-weight: 800;
+    }
+
+    /* Configuración de impresión */
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .page {
+        box-shadow: none;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="page">
+
+    <!-- ZONA 1 · ENCABEZADO (≈15 %) -->
+    <header class="grid-12 header">
+      <div class="col-8 header-text">
+        <h1>¿Tienes un reclamo con tu servicio de agua? Así se tramita una PQR</h1>
+        <p>Tus derechos según la Ley 142 de 1994</p>
+      </div>
+      <div class="col-4">
+        <div class="img-placeholder img-1">
+          <img src="./imágenes_pqr/encabezado.png" alt="Persona con factura y gota de agua" style="width:100%; height:100%; object-fit:contain; min-height: 4cm;">
+        </div>
+      </div>
+    </header>
+
+    <!-- ZONA 2 · RUTA EN 5 PASOS (≈35 %) -->
+    <section class="route-section">
+      <h2 class="section-title"><span class="dot"></span> Ruta en 5 pasos</h2>
+      <div class="steps-container">
+
+        <article class="step">
+          <div class="step-number">1</div>
+          <div class="img-placeholder img-step">
+            <img src="./imágenes_pqr/persona-entrega-un-papel-en-una-ventanilla-de-atención.png" alt="Ventanilla de atención" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+          </div>
+          <p><strong>Presenta tu PQR.</strong> Es tu derecho (art. 152). La empresa debe tener una oficina que reciba, tramite y responda peticiones, quejas y recursos (art. 153).</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">2</div>
+          <div class="img-placeholder img-step">
+            <img src="./imágenes_pqr/Calendario-y-reloj-de-arena.png" alt="Calendario y reloj de arena" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+          </div>
+          <p><strong>La empresa responde en 15 días hábiles</strong> desde que presentas la PQR (art. 158).</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">3</div>
+          <div class="img-placeholder img-step">
+            <img src="./imágenes_pqr/Sobre-amarillo-con-carta lavanda.png" alt="Sobre abierto con hoja" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+          </div>
+          <p><strong>Te notifican la respuesta.</strong> Si no vas a notificarte en los 5 días siguientes a la citación, te notifican por aviso (Ley 1437 de 2011, arts. 68 y 69).</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">4</div>
+          <div class="img-placeholder img-step">
+            <img src="./imágenes_pqr/Abuelito-alegre-levantando-la-mano.png" alt="Persona levantando la mano" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+          </div>
+          <p><strong>¿No estás de acuerdo? Recurre en 5 días hábiles</strong> desde que conoces la decisión. Presenta a la empresa reposición y, en subsidio, apelación (arts. 154 y 159).</p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">5</div>
+          <div class="img-placeholder img-step">
+            <img src="./imágenes_pqr/Mazo- judicial-y-carpeta-dorada-en-3D.png" alt="Mazo de juez y carpeta" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+          </div>
+          <p><strong>La Superservicios decide la apelación.</strong> Si la empresa mantiene su decisión, debe enviarle el expediente (art. 159).</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ZONA 3 · DATOS CLAVE (≈12 %) -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-value">15 <span>días hábiles</span></div>
+        <div class="kpi-label">Plazo de la empresa para responder</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5 <span>días hábiles</span></div>
+        <div class="kpi-label">Plazo para presentar el recurso</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">5 <span>meses</span></div>
+        <div class="kpi-label">Antigüedad máxima de una factura para reclamarla (art. 154)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-value">72 <span>horas</span></div>
+        <div class="kpi-label">Plazo para que la empresa reconozca el silencio positivo</div>
+      </div>
+    </section>
+
+    <!-- ZONA 4 Y ZONA 5 (≈20 %, 6 + 6 col) -->
+    <section class="grid-12" style="flex: 1;">
+
+      <!-- ZONA 4 · SILENCIO POSITIVO -->
+      <div class="col-6">
+        <div class="info-card">
+          <h2 class="section-title" style="margin-bottom: 8px;">Silencio administrativo positivo</h2>
+          <div class="two-col-inner">
+            <div>
+              <div class="list-block">
+                <div class="badge-title"><span class="badge-opera">✓ Opera (ganas el reclamo) si:</span></div>
+                <ul class="check">
+                  <li>No responde en 15 días hábiles.</li>
+                  <li>Responde sin resolver de fondo todo lo que pediste.</li>
+                  <li>No te notifica la respuesta como corresponde.</li>
+                </ul>
+              </div>
+              <div class="list-block">
+                <div class="badge-title"><span class="badge-no-opera">✗ No opera si:</span></div>
+                <ul class="cross">
+                  <li>Tú causaste la demora.</li>
+                  <li>Hubo que practicar pruebas.</li>
+                  <li>La petición no trata sobre tu contrato de servicios públicos.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="img-placeholder img-vertical">
+              <img src="./imágenes_pqr/Niña-celebrando-junto-al-reloj.png" alt="Persona celebrando" style="width:100%; height:100%; object-fit:contain; border-radius:10px;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ZONA 5 · PAGO PARA RECURRIR + DÍAS HÁBILES -->
+      <div class="col-6">
+        <div class="info-card">
+          <h2 class="section-title" style="margin-bottom: 8px;">¿Qué debes pagar para recurrir?</h2>
+          <div class="two-col-inner">
+            <div>
+              <div class="list-block">
+                <ul class="bullet">
+                  <li>La empresa <strong>no puede exigir</strong> que pagues la factura reclamada para atender el recurso.</li>
+                  <li>Sí debes demostrar el pago de <strong>lo que no reclamas</strong> o del <strong>promedio de consumo de los últimos 5 periodos</strong> (art. 155).</li>
+                </ul>
+              </div>
+              <div class="list-block" style="margin-top: 10px;">
+                <div class="badge-title"><span class="badge-purple">Días hábiles</span></div>
+                <ul class="bullet">
+                  <li>No cuentan domingos ni festivos.</li>
+                  <li>El sábado depende del horario de atención de cada empresa.</li>
+                </ul>
+              </div>
+            </div>
+            <div class="img-placeholder img-vertical">
+              <img src="./imágenes_pqr/Planificando-con-el-Calendario.png" alt="Persona revisando calendario de pared" style="width:100%; height:100%; object-fit:contain; border-radius:10px;transform: scaleX(-1);">
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ZONA 6 · PIE (≈8 %) -->
+    <footer class="footer">
+      <p><strong>¿Necesitas ayuda?</strong> La personería municipal te asesora para presentar recursos (art. 157).</p>
+      <p><strong>Aviso:</strong> Esta guía es informativa y no reemplaza la asesoría legal.</p>
+      <p><strong>Fuentes:</strong> Ley 142 de 1994, Decreto 2150 de 1995 (art. 123), Ley 689 de 2001, Ley 1437 de 2011 y conceptos de la Superintendencia de Servicios Públicos.</p>
+    </footer>
+
+  </main>
+
+</body>
+</html>
